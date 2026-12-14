@@ -1,0 +1,147 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: Arial, Helvetica, sans-serif;
+  --color-brand-pink: #f01b50;
+  --color-brand-pink-light: #f5456f;
+  --color-brand-navy: #002169;
+  --color-brand-divider: #2f4a8a;
+  --color-menu-text: #1b3a4b;
+  --color-border-light: #e5e7eb;
+  --color-brand-pink-50: #fff1f4;
+}
+
+@keyframes dotted-pattern-move {
+  to {
+    background-position: var(--dots-step) var(--dots-step);
+  }
+}
+
+body {
+  font-family: var(--font-sans);
+  background: #ffffff;
+}
+
+@media (max-width: 1023px) {
+  body {
+    padding-bottom: 66px;
+  }
+}
+/* Hero image: starts blurred, slowly becomes sharp */
+@keyframes heroBlurIn {
+  from {
+    filter: blur(24px);
+    opacity: 0.4;
+    transform: scale(1.08);
+  }
+  to {
+    filter: blur(0);
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+/* Hero text: slides up and fades in */
+@keyframes heroTextIn {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.hero-image {
+  animation: heroBlurIn 2s ease-out both;
+}
+
+.hero-text {
+  animation: heroTextIn 0.9s ease-out both;
+}
+@keyframes dotsDrift {
+  from {
+    background-position: 0 0;
+  }
+  to {
+    background-position: 60px 60px;
+  }
+}
+
+.dots-drift {
+  animation: dotsDrift 6s linear infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .dots-drift {
+    animation: none;
+  }
+}
+
+/* Gallery: camera icon floats up and down forever */
+@keyframes cameraFloat {
+  0%, 100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-14px);
+  }
+}
+
+.camera-float {
+  animation: cameraFloat 2.4s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .camera-float {
+    animation: none;
+  }
+}
+
+/* ========================================
+   LATEST NOTICE AUTO SCROLL ANIMATION
+======================================== */
+
+.notice-scroll-container {
+  position: relative;
+  overflow: hidden;
+}
+
+.notice-scroll-track {
+  display: flex;
+  flex-direction: column;
+  animation: noticeAutoScroll 22s linear infinite;
+}
+
+.notice-scroll-group {
+  display: flex;
+  flex-direction: column;
+  flex-shrink: 0;
+}
+
+.notice-scroll-container:hover .notice-scroll-track,
+.notice-scroll-container:focus-within .notice-scroll-track {
+  animation-play-state: paused;
+}
+
+@keyframes noticeAutoScroll {
+  from {
+    transform: translateY(0);
+  }
+
+  to {
+    transform: translateY(-50%);
+  }
+}
+
+/* Reduced Motion Accessibility */
+@media (prefers-reduced-motion: reduce) {
+  .notice-scroll-container {
+    overflow-y: auto;
+  }
+
+  .notice-scroll-track {
+    animation: none;
+  }
+}
